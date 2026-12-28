@@ -122,6 +122,10 @@ if(BOT)$('bot').innerHTML=`<a class="btn main" href="https://t.me/${BOT}">Лун
 for(const e of all('[data-live]')){const x=fx[e.dataset.live].px;if(x!=null)e.querySelector('img').style.objectPosition=x*100+'% 50%'}
 addEventListener('hashchange',route);route();
 
+/* сайт открыт вне Claude, базы нет: вместо форм честно показываем «Скоро открытие» */
+if(!window.claude?.use){const soon=(f,h,t)=>{const d=document.createElement('div');d.className='none';d.innerHTML=`<h3>${h}</h3><p>${t}</p>`;$(f).replaceWith(d)};
+ soon('pf','Скоро открытие','Здесь можно будет писать, спрашивать и звать на встречи.');soon('gf','Прилавки скоро откроются','Готовим размещение объявлений. Пока можно посмотреть примеры.');soon('af','Приём анкет скоро откроется','Готовим кабинет для мастеров. Правила уже можно прочесть рядом.');
+ $('topics').hidden=true;$('feed').innerHTML='<div class="none"><h3>Круг ещё не разожжён</h3><p>Общение откроется вместе с регистрацией.</p></div>'}
 const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
 (async()=>{if(!window.claude?.use)return;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d)return;db=d;try{uid=await u?.id()}catch{}
  db.collection('masters').onSnapshot(s=>{real=rows(s);list()},()=>{});db.collection('market').onSnapshot(s=>{shops=rows(s);goods()},()=>{});
