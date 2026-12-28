@@ -6,6 +6,7 @@
 #include <vector>
 #include <algorithm>
 #include <functional>
+#include <array>
 #include <omp.h>
 using namespace std;
 struct V{float x,y,z;V(float a=0):x(a),y(a),z(a){}V(float a,float b,float c):x(a),y(b),z(c){}};
@@ -35,7 +36,7 @@ struct BVH{vector<Node>N;vector<int>id;
    float ra[K];int rc[K];Box t;int q=0;for(int i=K-1;i>0;i--){t.g(bb[i]);q+=cn[i];ra[i]=t.ar();rc[i]=q;}Box l;int lc=0;float best=1e30f;int bs=-1;for(int i=1;i<K;i++){l.g(bb[i-1]);lc+=cn[i-1];if(!lc||!rc[i])continue;float co=l.ar()*lc+ra[i]*rc[i];if(co<best){best=co;bs=i;}}
    if(bs>0)m=partition(id.begin()+s,id.begin()+e,[&](int i){return bi(i)<bs;})-id.begin();}
   if(m<=s||m>=e)m=(s+e)/2;int L=N.size();N.push_back({});N.push_back({});N[k].l=L;N[k].n=0;rec(B,L,s,m,leaf);rec(B,L+1,m,e,leaf);}};
-enum{BARK,NEEDLE,GROUND,ROCK,CLOTH,WOOD,WINDOW,PAGE,WAX,GRASS,FERN,RED,BLUE,GOLD,ROOF,FLAME,CLOTH2,LEAF,DARK,CLOAK,ORB};
+enum{BARK,NEEDLE,GROUND,ROCK,CLOTH,WOOD,WINDOW,PAGE,WAX,GRASS,FERN,RED,BLUE,GOLD,ROOF,FLAME,CLOTH2,LEAF,DARK,CLOAK,ORB,LAV,SAGE,YEL,WR,WG,WV,WB,AME,QUA,CIT,BRASS};
 struct T{V v,e,f;};
 struct Mesh{vector<V>p;vector<uint8_t>m;vector<T>t;vector<uint8_t>tm;BVH b;Box bx;
  void tri(V a,V b,V c,int k){p.push_back(a);p.push_back(b);p.push_back(c);m.push_back(k);}void quad(V a,V b,V c,V d,int k){tri(a,b,c,k);tri(a,c,d,k);}
@@ -101,6 +102,10 @@ static Mat shade(int m,V p,V&n,float tint){Mat r;float k=fbm(p*1.3f,3);switch(m)
  case RED:r.a=V(.28f,.035f,.03f)*(.6f+.8f*fbm(p*30,4));break;case BLUE:r.a=V(.04f,.07f,.13f)*(.6f+.8f*fbm(p*30,4));break;case GOLD:r.a=V(.75f,.5f,.16f);break;case DARK:r.a=V(.03f,.025f,.02f);break;
  case ROOF:{float b=fbm(V(p.x*8,p.y*3,p.z*8),4);r.a=mix(V(.09f,.075f,.05f),V(.24f,.20f,.13f),b);if(k>.42f)r.a=mix(r.a,V(.10f,.15f,.035f),ss(.42f,.6f,k)*.8f);n=norm(n+V(b-.47f,.1f,.47f-b)*1.2f);break;}
  case LEAF:r.a=mix(V(.22f,.18f,.34f),V(.25f,.28f,.12f),tint);r.tr=.3f;break;
+ case LAV:r.a=V(.34f,.22f,.62f)*(.7f+.6f*k);r.tr=.3f;break;case SAGE:r.a=V(.30f,.42f,.27f)*(.7f+.6f*k);r.tr=.3f;break;case YEL:r.a=V(.80f,.55f,.07f);r.tr=.3f;break;
+ case WR:r.a=V(.62f,.045f,.05f);r.tr=.3f;break;case WG:r.a=V(.10f,.42f,.17f);r.tr=.3f;break;case WV:r.a=V(.36f,.14f,.60f);r.tr=.3f;break;case WB:r.a=V(.09f,.22f,.58f);r.tr=.3f;break;
+ case AME:r.a=V(.52f,.24f,.80f)*(.75f+.5f*fbm(p*40,3));r.tr=.6f;break;case QUA:r.a=V(.82f,.88f,.93f);r.tr=.6f;break;case CIT:r.a=V(.92f,.55f,.12f);r.tr=.6f;break;
+ case BRASS:r.a=V(.62f,.40f,.14f)*(.7f+.6f*fbm(p*25,3));break;
  case CLOAK:r.a=V(.075f,.045f,.10f)*(.6f+.8f*fbm(p*12,3));r.tr=.05f;break;
  case ORB:r.e=V(5,20,24);break;
  case FLAME:r.e=V(34,17,4.5f);break;}return r;}
@@ -140,6 +145,13 @@ static void hut(Mesh&m,V o,float yaw,float s,bool herbs,R&r){float C=cosf(yaw),S
  if(herbs){for(int i=0;i<9;i++){V q=P(-2.6f+i*.62f,2.28f,2.72f);cyl(m,q,q-V(0,.16f,0),.008f,.008f,WOOD,4);for(int k=0;k<60;k++){float a=r.f()*6.28f,b=r.r(.02,.13);V e=q+V(cosf(a)*b,-.62f+r.r(-.12,.1),sinf(a)*b),g=q-V(0,.16f,0);V sd=V(-sinf(a),0,cosf(a))*.007f;m.tri(g-sd,g+sd,e,LEAF);m.tri(e-sd*2.5f,e+sd*2.5f,e+V(0,-.10f,0),LEAF);}}}}
 static void lantern(Mesh&m,V p,float s,float pw){blob(m,p,V(.13f,.16f,.13f)*s,3,.02f,WINDOW,18,12);cyl(m,p+V(0,.15f*s,0),p+V(0,.2f*s,0),.07f*s,.05f*s,DARK,10);LT.push_back({p,V(1,.52f,.19f)*pw,.15f*s});}
 
+static void lathe(Mesh&m,V o,vector<array<float,2>>p,int k,int n=48){for(size_t j=0;j+1<p.size();j++)for(int i=0;i<n;i++){auto Q=[&](int i,int j){float a=i*6.28318f/n;return o+V(cosf(a)*p[j][0],p[j][1],sinf(a)*p[j][0]);};m.quad(Q(i,j),Q(i+1,j),Q(i+1,j+1),Q(i,j+1),k);}}
+/* пучок: a — срез стеблей, d — куда смотрят цветы */
+static void bundle(Mesh&m,V a,V d,float L,int fl,int st,R&r,int n=46,float sp=.11f){d=norm(d);V u=norm(cross(d,fabsf(d.y)<.9f?V(0,1,0):V(1,0,0))),w=cross(d,u);for(int i=0;i<n;i++){float an=r.f()*6.28f,q=sqrtf(r.f());V e=u*(cosf(an)*q)+w*(sinf(an)*q);V b=a+e*.022f,k=a+d*(L*.36f)+e*.014f,t=a+d*(L*r.r(.86,1.04))+e*sp*.55f;cyl(m,b,k,.0022f,.0022f,st,4,false);cyl(m,k,t,.0022f,.0014f,st,4,false);
+  for(int j=0;j<15;j++){float f=.52f+.48f*j/15.f;V c=k+(t-k)*f;float a2=r.f()*6.28f;V s=u*cosf(a2)+w*sinf(a2);float h=(fl==SAGE?.026f:.011f)*(1.15f-.4f*f);V fw=norm(d+s*.9f);V x=norm(cross(fw,s));m.tri(c-x*h*.35f,c+x*h*.35f,c+fw*h*1.7f,fl);m.tri(c+fw*h*.4f-x*h*.5f,c+fw*h*1.9f,c+fw*h*.4f+x*h*.5f,fl);}}
+ for(int i=0;i<5;i++)cyl(m,a+d*(L*.34f+i*.006f),a+d*(L*.34f+i*.006f+.0055f),.019f,.019f,WR,18);}
+static void crystal(Mesh&m,V o,float s,int n,int k,R&r){for(int i=0;i<n;i++){float a=i*2.4f,b=i?r.r(.25,.75):.05f,l=s*(i?r.r(.45,.8):1);V d=norm(V(cosf(a)*b,1,sinf(a)*b)),p=o+V(cosf(a),0,sinf(a))*(i?s*.16f:0);float w=l*r.r(.12,.16);cyl(m,p,p+d*l*.78f,w,w*1.06f,k,6);cyl(m,p+d*l*.78f,p+d*l,w*1.06f,w*.05f,k,6);}}
+static void candleC(Mesh&m,V p,float r,float h,float pw,int k){candle(m,p,r,h,pw);cyl(m,p,p+V(0,h*.985f,0),r*1.015f,r*.985f,k,24,false);lathe(m,p,{{{r*1.6f,0}},{{r*1.7f,.006f}},{{r*1.7f,.012f}},{{r*1.05f,.012f}}},BRASS,30);}
 static void mage(Mesh&m,V o,float yaw,float s,float pw){float C=cosf(yaw),Q=sinf(yaw);auto P=[&](float x,float y,float z){return o+V(C*x+Q*z,y,-Q*x+C*z)*s;};
  float ys[]={-.05f,.12f,.35f,.65f,.95f,1.2f,1.36f,1.45f,1.52f},rs[]={.47f,.43f,.375f,.315f,.275f,.255f,.225f,.15f,.09f};const int N=120,K=40;
  auto S1=[&](int i,int j){float t=j*8.f/K;int k=min(7,int(t));float f=t-k,y=mixf(ys[k],ys[k+1],f),r=mixf(rs[k],rs[k+1],ss(0,1,f)*.5f+f*.5f),a=i*6.28318f/N;float fo=cl(1.25f-y*.85f);r*=1+.11f*fo*sinf(a*9+1.3f*sinf(y*2.2f))+.05f*fo*sinf(a*17+y*3);return P(r*1.08f*cosf(a),y+(j==0?.03f*sinf(a*9):0),r*.82f*sinf(a)-.10f*fo*fo*(sinf(a)<0?-sinf(a):0));};
@@ -150,7 +162,7 @@ static void mage(Mesh&m,V o,float yaw,float s,float pw){float C=cosf(yaw),Q=sinf
  for(int i=0;i<8;i++){auto G=[&](int i){float y=i*.245f;return P(.46f+.012f*sinf(i*2.1f),y,.47f+.012f*cosf(i*1.7f));};cyl(m,G(i),G(i+1),.021f*s,.021f*s,WOOD,9);}
  for(int k=0;k<4;k++){float a=k*1.57f;cyl(m,P(.46f,1.95f,.47f),P(.46f+.07f*cosf(a),2.05f,.47f+.07f*sinf(a)),.016f*s,.012f*s,WOOD,7);cyl(m,P(.46f+.07f*cosf(a),2.05f,.47f+.07f*sinf(a)),P(.46f+.03f*cosf(a),2.19f,.47f+.03f*sinf(a)),.012f*s,.004f*s,WOOD,7);}
  blob(m,P(.46f,2.08f,.47f),V(.052f)*s,1,.02f,ORB,20,14);LT.push_back({P(.46f,2.08f,.47f),V(.22f,.85f,1.f)*pw,.08f*s});}
-int main(int c,char**v){int sc=atoi(v[1]),W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);R r(sc==1?7:sc+7);Mesh P;
+int main(int c,char**v){int sc=atoi(v[1]),W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);bool tb=sc==12;if(tb)sc=5;R r(sc==1?7:sc+7);Mesh P;
  auto night=[&]{S.zen=V(.018f,.045f,.105f);S.hor=V(.10f,.19f,.29f);S.glow=V(.22f,.30f,.38f);S.gp=10;S.sunc=V(.95f,1.2f,1.55f)*1.5f;S.fogc=V(.055f,.105f,.155f);S.stars=1.6f;S.cloud=.45f;S.exp=1.5f;};
  auto dawn=[&]{S.zen=V(.22f,.34f,.55f);S.hor=V(.95f,.72f,.55f);S.glow=V(1.6f,.85f,.38f);S.gp=7;S.sunc=V(6.5f,3.9f,1.9f);S.fogc=V(.55f,.46f,.42f);S.cloud=.55f;S.exp=.8f;S.cloudb=.8f;S.sunr=.02f;};
  bool gr=true;float pier=0;
@@ -166,6 +178,7 @@ int main(int c,char**v){int sc=atoi(v[1]),W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4
  case 9:night();S.sun=norm(V(.5f,.6f,.5f));S.cam=V(-1.5f,1.65f,.5f);S.at=V(.5f,1.9f,11);S.fov=54;S.fog=.012f;S.fogH=6;S.trees=5200;S.exp=1.2f;break;
  case 10:night();S.land=3;S.sun=norm(V(.6f,.42f,.5f));S.cam=V(0,0,0);S.at=V(-2,20,150);S.fov=40;S.fog=.006f;S.fogH=9;S.mt=.5f;S.trees=14000;S.clear=20;S.exp=3.6f;break;
  case 11:night();S.sun=norm(V(.5f,.5f,.6f));S.cam=V(-.8f,1.5f,-4);S.at=V(.3f,2.3f,10);S.fov=52;S.fog=.013f;S.fogH=5;S.trees=5200;S.clear=17;S.exp=1.5f;break;}
+ if(tb){S.cam=V(-.05f,1.20f,.55f);S.at=V(0,1.005f,1.85f);S.fov=48;S.foc=1.30f;S.ap=.009f;S.exp=1.25f;}
  S.cam.y+=gy(S.cam.x,S.cam.z)+(sc==0?2.0f:sc==1?1.7f:sc==3?1.7f:sc==10?15.f:sc==6?2.1f:0);
  if(sc==3||sc==10||sc<2||sc==6)S.at.y+=0;
  vector<V>houses;
@@ -173,7 +186,15 @@ int main(int c,char**v){int sc=atoi(v[1]),W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4
   for(int i=0;i<8;i++){float a=i*.785f;cyl(m,o+V(sinf(a)*2.85f,0,cosf(a)*2.85f),o+V(-sinf(a)*.42f,5.45f,-cosf(a)*.42f),.05f,.03f,WOOD,8);}
   LT.push_back({o+V(0,1.5f,0),V(1,.52f,.2f)*34,.3f});LT.push_back({o+V(0,.7f,-1),V(1,.5f,.18f)*10,.15f});cyl(m,o+V(0,0,0),o+V(0,.62f,0),.62f,.62f,WOOD,24);for(int i=0;i<5;i++)box(m,o+V(-.35f+i*.17f,.65f,-.28f),V(.055f,.004f,.09f),.2f*i,PAGE);candle(m,o+V(.3f,.62f,.1f),.05f,.25f,.5f);
   for(int i=0;i<7;i++){float x=-1.7f+pathx(0)*0+(i%2?1.15f:-1.05f)+i*.2f,z=2.6f+i*1.05f;V q=V(x+.8f,gy(x+.8f,z),z);candle(m,q,.055f,.12f+.05f*(i%3),.35f);}}
- if(sc==5){V o=V(.05f,0,1.9f);o.y=0;Mesh&m=P;float y=.78f;cyl(m,V(o.x,gy(o.x,o.z)-.2f,o.z),V(o.x,y,o.z),.78f,.66f,BARK,64);cyl(m,V(o.x,y-.01f,o.z),V(o.x,y+.004f,o.z),.63f,.63f,WOOD,64);y+=.005f;
+ if(tb){Mesh&m=P;float y=.80f;for(int i=0;i<5;i++)box(m,V(0,y-.02f,1.42f+i*.172f),V(1.5f,.02f,.0845f),0,WOOD);box(m,V(0,y-.08f,1.35f),V(1.5f,.045f,.012f),0,WOOD);
+  for(int i=0;i<13;i++)cyl(m,V(-3,.1f+i*.205f,3.0f),V(3,.1f+i*.205f,3.0f),.108f,.108f,WOOD,14);cyl(m,V(-2,1.55f,2.45f),V(2,1.55f,2.45f),.028f,.028f,BARK,12);
+  int fl[]={LAV,SAGE,YEL,WR,SAGE,LAV,YEL,SAGE};for(int i=0;i<8;i++){float x=-.98f+i*.28f;V a=V(x,1.53f,2.45f);bundle(m,a,V(r.r(-.06,.06),-1,-.03f),r.r(.34,.42),fl[i],i%2?FERN:SAGE,r,42,.12f);}
+  candleC(m,V(-.60f,y,2.02f),.034f,.20f,.5f,WR);candleC(m,V(-.42f,y,2.10f),.030f,.29f,.5f,WG);candleC(m,V(-.24f,y,2.05f),.032f,.16f,.45f,WAX);candleC(m,V(.30f,y,2.10f),.030f,.26f,.5f,WV);candleC(m,V(.48f,y,2.02f),.034f,.17f,.5f,WB);candleC(m,V(.66f,y,2.08f),.030f,.23f,.45f,WAX);
+  lathe(m,V(0,y,1.80f),{{{.0f,.002f}},{{.075f,.0f}},{{.078f,.014f}},{{.052f,.03f}},{{.07f,.055f}},{{.098f,.15f}},{{.108f,.158f}},{{.098f,.160f}},{{.082f,.10f}},{{.0f,.075f}}},BRASS);cyl(m,V(.02f,y+.085f,1.80f),V(.135f,y+.245f,1.76f),.022f,.012f,BRASS,20);blob(m,V(.14f,y+.252f,1.758f),V(.02f),3,.02f,BRASS,20,12);
+  for(int i=0;i<90;i++){float a=r.f()*6.28f,q=.08f*sqrtf(r.f());V c=V(cosf(a)*q,y+.125f+r.f()*.025f,1.80f+sinf(a)*q);V d=V(r.r(-1,1),r.r(.1,.8),r.r(-1,1))*.016f,e=V(r.r(-1,1),.2f,r.r(-1,1))*.007f;m.tri(c-e,c+e,c+d,i%3?SAGE:YEL);}
+  bundle(m,V(-.13f,y+.028f,1.47f),V(-1,.05f,.42f),.36f,LAV,FERN,r,64,.13f);bundle(m,V(-.58f,y+.028f,1.66f),V(.75f,.05f,.40f),.30f,SAGE,FERN,r,40,.13f);bundle(m,V(.50f,y+.025f,1.50f),V(.55f,.06f,.62f),.30f,YEL,FERN,r,46,.13f);
+  crystal(m,V(.27f,y-.005f,1.68f),.17f,9,AME,r);crystal(m,V(.43f,y-.004f,1.60f),.105f,6,QUA,r);crystal(m,V(.15f,y-.004f,1.53f),.065f,5,CIT,r);crystal(m,V(-.22f,y-.004f,1.86f),.10f,6,QUA,r);blob(m,V(.30f,y+.016f,1.50f),V(.028f,.018f,.022f),4,.1f,WG,24,14);blob(m,V(.02f,y+.014f,1.50f),V(.024f,.016f,.02f),6,.1f,WB,24,14);blob(m,V(.375f,y+.014f,1.475f),V(.022f,.015f,.018f),8,.1f,WR,24,14);}
+ if(sc==5&&!tb){V o=V(.05f,0,1.9f);o.y=0;Mesh&m=P;float y=.78f;cyl(m,V(o.x,gy(o.x,o.z)-.2f,o.z),V(o.x,y,o.z),.78f,.66f,BARK,64);cyl(m,V(o.x,y-.01f,o.z),V(o.x,y+.004f,o.z),.63f,.63f,WOOD,64);y+=.005f;
   auto book=[&](float x,float yy,float z,float w,float h,float d,float a,int k){box(m,V(x,yy+h/2,z),V(w-.008f,h/2-.006f,d-.008f),a,PAGE);box(m,V(x,yy+.003f,z),V(w,.004f,d),a,k);box(m,V(x,yy+h-.003f,z),V(w,.004f,d),a,k);float C=cosf(a),Q=sinf(a);box(m,V(x-C*w,yy+h/2,z+Q*w),V(.006f,h/2,d),a,k);for(int i=-1;i<2;i++)box(m,V(x-C*(w+.002f),yy+h/2,z+Q*(w+.002f))+V(Q,0,C)*(i*d*.6f),V(.007f,h/2+.001f,.006f),a,GOLD);return yy+h;};
   float b=y;b=book(.2f,b,1.95f,.15f,.062f,.205f,1.9f,RED);b=book(.21f,b,1.94f,.14f,.045f,.19f,1.62f,BLUE);b=book(.19f,b,1.95f,.125f,.055f,.175f,2.05f,DARK);b=book(.2f,b,1.95f,.11f,.035f,.155f,1.75f,RED);candle(m,V(.2f,b,1.95f),.03f,.085f,.55f);
   for(int s=-1;s<2;s+=2)for(int l=0;l<9;l++)for(int i=0;i<14;i++){auto Q=[&](int i,float z){float t=i/14.f;float X=s*t*.165f;float Y=y+.012f+(.028f+l*.0016f)*sinf(min(1.f,t*2.4f+.12f)*1.57f)*(1-.35f*t);float a=-.28f;return V(-.2f+cosf(a)*X+sinf(a)*z,Y,1.62f-sinf(a)*X+cosf(a)*z);};m.quad(Q(i,-.115f),Q(i+1,-.115f),Q(i+1,.115f),Q(i,.115f),PAGE);}
