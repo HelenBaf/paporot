@@ -18,23 +18,14 @@ textarea{min-height:110px;resize:vertical}label{display:block;font-weight:500}la
 .head{display:flex;gap:14px;align-items:center}.head svg{width:58px;height:58px;flex:none}
 .none{background:var(--panel);border-radius:18px;padding:26px}.none p{margin-top:8px}
 
-nav{position:sticky;top:0;z-index:9;background:var(--deep);display:flex;align-items:center;gap:8px;padding:8px max(16px,calc((100vw - 1200px)/2))}
-nav>a{font:400 24px "Yeseva One",Georgia,serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
-nav button{min-height:44px;padding:10px 18px}
-#menu{position:fixed;inset:60px 0 0;z-index:8;background:var(--deep);overflow:auto;overscroll-behavior:contain;padding:10px max(16px,calc((100vw - 720px)/2)) 40px}.menu-open{overflow:hidden}.menu-open nav{background:var(--deep)!important}
-#menu a{text-decoration:none}.mtop,.mcat summary{display:flex;align-items:center;min-height:62px;font:400 23px/1.2 "Yeseva One",Georgia,serif}.mtop{border-bottom:1px solid var(--line)}
-#menu .mcat{background:none;border-radius:0;padding:0;border-bottom:1px solid var(--line)}#menu .mcat summary{margin:0;padding:13px 0;list-style:none;justify-content:space-between;gap:16px}.mcat summary::-webkit-details-marker{display:none}.mcat summary b{display:block;font-weight:400}.mcat summary .soft{display:block;font:14px/1.4 "Golos Text",system-ui,sans-serif;margin-top:4px}
-.mcat summary::after{content:"";flex:none;width:10px;height:10px;margin-right:8px;border:solid #e6cd8c;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.mcat[open] summary::after{transform:rotate(-135deg)}.mcat[open] summary b{color:#e6cd8c}.mcat[open] summary .soft{display:none}
-#menu .mcat>div{padding:0 0 14px}.mitem{background:var(--panel);border-radius:16px;padding:4px 16px;margin-bottom:8px}.mitem>a{display:flex;align-items:center;min-height:48px;font-weight:600;font-size:18px}.mitem .row{gap:8px;padding:2px 0 12px}.chip{display:flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid #4d7a65;border-radius:22px;font-size:15px}#menu [aria-current]{color:#e6cd8c}
 
 .today{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:24px;align-items:center}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:22px}.ways a{display:block;padding:11px 0;border-top:1px solid var(--line)}.ways p{margin:8px 0 14px;color:var(--soft)}
  
 [data-live]{position:relative;overflow:hidden;isolation:isolate;background:#0a1712;display:block}
 [data-live] img,[data-live] canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}[data-live] canvas{opacity:0;transition:opacity 1s}[data-live] canvas.in{opacity:1}
-.hero{height:100svh;min-height:560px;margin-top:-62px}.hero .say{position:absolute;inset:auto 0 0;padding:120px max(16px,calc((100vw - 1200px)/2)) clamp(28px,6vh,64px);background:linear-gradient(transparent,#07140f8c 75%,#07140fcc)}
+.hero{height:100svh;min-height:560px;margin-top:calc(-1*var(--nav))}.hero .say{position:absolute;inset:auto 0 0;padding:120px max(16px,calc((100vw - 1200px)/2)) clamp(28px,6vh,64px);background:linear-gradient(transparent,#07140f8c 75%,#07140fcc)}
 .hero h1{font-size:clamp(40px,7vw,84px);max-width:9.5em;text-shadow:0 2px 24px #000a}.hero p{font-size:18px;margin:16px 0 22px;max-width:30em}.hero .row button{background:#0d2019cc}
-.at-home:not(.scrolled) nav{background:linear-gradient(#06100cd9,transparent)}
 .realm{height:min(64svh,600px);min-height:360px;display:flex;align-items:flex-end}.realm>div{width:100%;padding:110px max(16px,calc((100vw - 1200px)/2)) 30px;background:linear-gradient(transparent,#07140fe6)}.realm h1{font-size:clamp(38px,6vw,68px);text-shadow:0 2px 20px #000a}.realm p{margin-top:10px;font-size:18px;max-width:36em}
 
 .cal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px)}
@@ -51,7 +42,7 @@ nav button{min-height:44px;padding:10px 18px}
 .past{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}.past div{flex:0 0 150px;background:var(--panel);border-radius:14px;padding:14px}.past svg{width:52px;color:var(--moon)}
 .glyph{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 
-#player{background:linear-gradient(#07202aeb,#07202ac9),url(img/meditation.jpg) center/cover;border-radius:24px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;margin-bottom:28px;scroll-margin-top:76px}
+#player{background:linear-gradient(#07202aeb,#07202ac9),url(img/meditation.jpg) center/cover;border-radius:24px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;margin-bottom:28px;scroll-margin-top:12px}
 .orb{aspect-ratio:1;max-width:240px;width:100%;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#d9f0e6 0 24%,#6db9ad 25% 46%,#2b7278 47% 70%,transparent 71%);color:#0b3440;font-weight:600}
 .on .orb{animation:breath 10s ease-in-out infinite}@keyframes breath{0%,100%{transform:scale(.72)}40%{transform:scale(1)}}
 #mtext{font:400 clamp(21px,2.6vw,27px)/1.4 "Yeseva One",Georgia,serif;min-height:5.6em;margin:16px 0}#bar{height:6px;background:#1c5560;border-radius:3px;margin:16px 0}#bar i{display:block;height:100%;width:0;background:#d9f0e6;border-radius:3px}
@@ -72,4 +63,17 @@ details{background:var(--panel);border-radius:18px;padding:0 20px}summary{cursor
 .where{color:#e6cd8c;font-size:15px}.place b{font:400 27px/1.12 "Yeseva One",Georgia,serif;margin:4px 0 8px}.what{color:var(--soft);margin-bottom:18px}
 .go{margin-top:auto;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:23px;background:#f4f0c4;color:#12281e;font-weight:600}
 .place:active{transform:scale(.985)}@media(hover:hover){.place:hover{transform:translateY(-4px);border-color:#f4e3ad}.place:hover .go{background:#fff}}
-#world{scroll-margin-top:30px}
+
+:root{--nav:68px}html{scroll-padding-top:var(--nav)}
+nav{position:sticky;top:0;z-index:9;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(16px,calc((100vw - 1200px)/2));background:#07140ff7;border-bottom:1px solid #b99f5e66;transition:background .3s}
+.at-home:not(.scrolled):not(.menu-open) nav{background:linear-gradient(#06100cd9,#06100c73)}
+nav>a{font:400 26px/1 "Yeseva One",Georgia,serif;text-decoration:none;color:#f4f0c4;min-height:44px;display:flex;align-items:center}
+#tabs{display:flex;height:100%;gap:30px}#tabs>*{all:unset;box-sizing:border-box;position:relative;height:100%;display:flex;align-items:center;font:500 16px/1 "Golos Text",system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#tabs button::after{content:"";width:6px;height:6px;margin:-3px 2px 0 8px;border:solid #e6cd8c;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}#tabs [aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+#tabs>*::before{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#e6cd8c;transform:scaleX(0);transition:transform .25s}#tabs .here::before,#tabs [aria-expanded=true]::before{transform:none}#tabs .here,#tabs [aria-expanded=true]{color:#f3dea3}#tabs>*:focus-visible{outline:2px solid var(--moon);outline-offset:-6px;border-radius:8px}
+#menu{position:fixed;inset:var(--nav) 0 0;z-index:8;background:#040a07b3;overflow:auto;overscroll-behavior:contain}.menu-open{overflow:hidden}
+.sheet{background:#0a1a13;border-bottom:1px solid #b99f5e66;padding:20px max(16px,calc((100vw - 1200px)/2)) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px 20px;align-items:start;animation:drop .22s}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.mitem{background:var(--panel);border-radius:16px;overflow:hidden}.mitem>a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px}.mitem img{width:74px;height:58px;object-fit:cover;border-radius:10px;flex:none}.mitem b{display:block;font:400 20px/1.15 "Yeseva One",Georgia,serif}.mitem .soft{font-size:14px}.mitem [aria-current] b{color:#f3dea3}
+.mitem .row{gap:8px;padding:2px 10px 12px}.chip{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #4d7a65;border-radius:22px;font-size:15px;text-decoration:none}@media(hover:hover){.chip:hover{border-color:#e6cd8c}#tabs>*:hover{color:#f3dea3}}
+@media(max-width:760px){:root{--nav:96px}nav{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding-top:4px}nav>a{font-size:23px;height:46px;justify-content:center}#tabs{height:45px;justify-content:space-between;gap:10px}#tabs>*{font-size:15px}#tabs button::after{margin-left:6px}.sheet{padding-block:12px 16px;gap:10px}}
+@media(max-width:380px){#tabs>*{font-size:14px}}
