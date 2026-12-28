@@ -21,8 +21,11 @@ textarea{min-height:110px;resize:vertical}label{display:block;font-weight:500}la
 nav{position:sticky;top:0;z-index:9;background:var(--deep);display:flex;align-items:center;gap:8px;padding:8px max(16px,calc((100vw - 1200px)/2))}
 nav>a{font:400 24px "Yeseva One",Georgia,serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
 nav button{min-height:44px;padding:10px 18px}
-#menu{position:fixed;inset:60px 0 0;z-index:8;background:var(--deep);overflow:auto;padding:22px max(16px,calc((100vw - 1200px)/2)) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 26px;align-content:start}
-#menu a{text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line)}#menu b{display:block;font:400 21px "Yeseva One",Georgia,serif}
+#menu{position:fixed;inset:60px 0 0;z-index:8;background:var(--deep);overflow:auto;overscroll-behavior:contain;padding:10px max(16px,calc((100vw - 720px)/2)) 40px}.menu-open{overflow:hidden}.menu-open nav{background:var(--deep)!important}
+#menu a{text-decoration:none}.mtop,.mcat summary{display:flex;align-items:center;min-height:62px;font:400 23px/1.2 "Yeseva One",Georgia,serif}.mtop{border-bottom:1px solid var(--line)}
+#menu .mcat{background:none;border-radius:0;padding:0;border-bottom:1px solid var(--line)}#menu .mcat summary{margin:0;padding:13px 0;list-style:none;justify-content:space-between;gap:16px}.mcat summary::-webkit-details-marker{display:none}.mcat summary b{display:block;font-weight:400}.mcat summary .soft{display:block;font:14px/1.4 "Golos Text",system-ui,sans-serif;margin-top:4px}
+.mcat summary::after{content:"";flex:none;width:10px;height:10px;margin-right:8px;border:solid #e6cd8c;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.mcat[open] summary::after{transform:rotate(-135deg)}.mcat[open] summary b{color:#e6cd8c}.mcat[open] summary .soft{display:none}
+#menu .mcat>div{padding:0 0 14px}.mitem{background:var(--panel);border-radius:16px;padding:4px 16px;margin-bottom:8px}.mitem>a{display:flex;align-items:center;min-height:48px;font-weight:600;font-size:18px}.mitem .row{gap:8px;padding:2px 0 12px}.chip{display:flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid #4d7a65;border-radius:22px;font-size:15px}#menu [aria-current]{color:#e6cd8c}
 
 .today{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:24px;align-items:center}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:22px}.ways a{display:block;padding:11px 0;border-top:1px solid var(--line)}.ways p{margin:8px 0 14px;color:var(--soft)}
