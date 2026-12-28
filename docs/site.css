@@ -31,10 +31,8 @@ nav button{min-height:44px;padding:10px 18px}
 [data-live] img,[data-live] canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}[data-live] canvas{opacity:0;transition:opacity 1s}[data-live] canvas.in{opacity:1}
 .hero{height:100svh;min-height:560px;margin-top:-62px}.hero .say{position:absolute;inset:auto 0 0;padding:120px max(16px,calc((100vw - 1200px)/2)) clamp(28px,6vh,64px);background:linear-gradient(transparent,#07140f8c 75%,#07140fcc)}
 .hero h1{font-size:clamp(40px,7vw,84px);max-width:9.5em;text-shadow:0 2px 24px #000a}.hero p{font-size:18px;margin:16px 0 22px;max-width:30em}.hero .row button{background:#0d2019cc}
-.at-home nav{background:linear-gradient(#06100cd9,transparent)}
-.scene{height:min(86svh,860px);text-decoration:none;color:#fff}.cap{position:absolute;inset:auto 0 0;padding:110px max(16px,calc((100vw - 1200px)/2)) clamp(26px,5vh,52px);background:linear-gradient(transparent,#050c09cc)}.cap b{display:block;font:400 clamp(34px,5.4vw,64px)/1.05 "Yeseva One",Georgia,serif;text-shadow:0 2px 20px #000a}.cap>span{display:block;margin-top:8px;font-size:18px}.scene:hover b,.scene:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}.scene:focus-visible{outline-offset:-6px}
+.at-home:not(.scrolled) nav{background:linear-gradient(#06100cd9,transparent)}
 .realm{height:min(64svh,600px);min-height:360px;display:flex;align-items:flex-end}.realm>div{width:100%;padding:110px max(16px,calc((100vw - 1200px)/2)) 30px;background:linear-gradient(transparent,#07140fe6)}.realm h1{font-size:clamp(38px,6vw,68px);text-shadow:0 2px 20px #000a}.realm p{margin-top:10px;font-size:18px;max-width:36em}
-@media(min-width:900px){#world{display:grid;grid-template-columns:repeat(12,1fr)}.scene{grid-column:span 12}.scene:nth-child(5n+2){grid-column:span 7;height:620px}.scene:nth-child(5n+3){grid-column:span 5;height:620px}.scene:nth-child(5n+4){grid-column:span 5;height:620px}.scene:nth-child(5n+5){grid-column:span 7;height:620px}}
 
 .cal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px)}
 .mh{display:flex;align-items:center;gap:8px;margin-bottom:12px}.mh h2{flex:1;text-align:center;font-size:24px}
@@ -63,3 +61,12 @@ details{background:var(--panel);border-radius:18px;padding:0 20px}summary{cursor
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .altar{position:relative;isolation:isolate}#mean{position:relative}@media(min-width:761px){#drawn{column-gap:120px;padding-left:70px}}@media(max-width:760px){.hero h1{font-size:35px}.hero .say{padding-top:70px;padding-bottom:22px}.hero p{font-size:16px;margin:10px 0 16px}}.sigil{position:absolute;inset:50% auto auto 50%;width:150%;opacity:.55;-webkit-mask:radial-gradient(circle,#000 56%,transparent 70%);mask:radial-gradient(circle,#000 56%,transparent 70%);aspect-ratio:1;translate:-50% -50%;z-index:-1;pointer-events:none}.sigil canvas{position:absolute;inset:0;width:100%;height:100%;animation:spin 70s linear infinite}.sigil canvas+canvas{animation-duration:45s;animation-direction:reverse;opacity:.6}@keyframes spin{to{transform:rotate(360deg)}}#drawn{overflow:hidden;padding:70px 0}
+
+#world{background:linear-gradient(#07140f,#0d2019 340px);display:grid;gap:clamp(44px,6vw,76px)}.group>p{margin:8px 0 20px}
+.places{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.place{display:flex;flex-direction:column;background:var(--panel);border:1px solid #b99f5e;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px #0007;transition:transform .2s,border-color .2s}
+.view{display:block;aspect-ratio:16/11;border-bottom:1px solid #b99f5e}.info{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.where{color:#e6cd8c;font-size:15px}.place b{font:400 27px/1.12 "Yeseva One",Georgia,serif;margin:4px 0 8px}.what{color:var(--soft);margin-bottom:18px}
+.go{margin-top:auto;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:23px;background:#f4f0c4;color:#12281e;font-weight:600}
+.place:active{transform:scale(.985)}@media(hover:hover){.place:hover{transform:translateY(-4px);border-color:#f4e3ad}.place:hover .go{background:#fff}}
+#world{scroll-margin-top:30px}

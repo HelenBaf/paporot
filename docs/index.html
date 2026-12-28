@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Папороть</title>
-<meta name="claude:search" content="Папороть: лесной мир для ведьм, магов, проводников и новичков. Главный экран это живой реалистичный кадр ночного озера под луной, дальше крупные сцены леса ведут к лунному календарю с советом на каждый день, карте дня, медитациям с плеером, ритуалам, травнику, библиотеке, ярмарке, каталогу мастеров и общему кругу. Кинематографичный 3D-лес с туманом, огнём и светлячками.">
+<meta name="claude:search" content="Папороть: лесной мир для ведьм, магов, проводников и новичков. Главный экран это живой реалистичный кадр ночного озера под луной, дальше карточки разделов со сценами леса ведут к лунному календарю с советом на каждый день, карте дня, медитациям с плеером, ритуалам, травнику, библиотеке, ярмарке, каталогу мастеров и общему кругу. Кинематографичный 3D-лес с туманом, огнём и светлячками.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Мир для ведьм, магов, проводников и новичков: карта дня, лунный календарь, медитации, ритуалы и травник.">
 <meta property="og:title" content="Папороть"><meta property="og:description" content="За этими деревьями другой мир"><meta property="og:type" content="website"><meta property="og:url" content="https://helenbaf.github.io/paporot/"><meta property="og:image" content="https://helenbaf.github.io/paporot/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2019'/%3E%3Cpath d='M20 5a11.5 11.5 0 1 0 7 17A9.5 9.5 0 0 1 20 5Z' fill='%23f4f0c4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=3"></head><body>
 <nav aria-label="Главная"><a href="#home">Папороть</a><button id="burger" aria-expanded="false" aria-controls="menu">Меню</button></nav>
 <div id="menu" hidden></div>
 <main>
 <section data-p="home">
-<div class="hero" data-live="hero"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-p.jpg"><img src="img/hero.jpg" alt="Ночное лесное озеро под полной луной" fetchpriority="high"></picture><div class="say"><h1>За этими деревьями другой мир</h1><p>Для ведьм, магов, проводников и тех, кто только входит в лес.</p><div class="row"><a class="btn main" href="#card">Вытянуть карту дня</a><button id="enter">Войти в лес</button></div></div></div>
+<div class="hero" data-live="hero"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-p.jpg"><img src="img/hero.jpg" alt="Ночное лесное озеро под полной луной" fetchpriority="high"></picture><div class="say"><h1>За этими деревьями другой мир</h1><p>Для ведьм, магов, проводников и тех, кто только входит в лес.</p><div class="row"><a class="btn main" href="#card">Вытянуть карту дня</a><button id="enter">Все разделы</button></div></div></div>
 <div class="band deep"><div class="today" id="today"></div></div>
-<div id="world"></div>
+<div class="band" id="world"></div>
 <div class="band"><h2>Кто вы сегодня?</h2><div class="ways">
 <div><h3>Только пришёл</h3><p>Спокойный вход без покупок и страшилок.</p><a href="#start">Пройти тропу за 7 дней</a><a href="#card">Вытянуть первую карту</a><a href="#library">Выбрать книгу или фильм</a></div>
 <div><h3>Практикую</h3><p>Опора на каждый день и свои люди.</p><a href="#moon">Свериться с луной</a><a href="#rituals">Подобрать ритуал</a><a href="#market">Найти травы и свечи</a></div>
@@ -29,14 +29,14 @@
 </section>
 
 <section data-p="moon" hidden>
-<header class="realm" data-art="moon"><div><h1>Поляна луны</h1><p>Фаза, знак и совет на каждый день. Нажмите на любую дату.</p></div></header>
+<header class="realm" data-art="moon"><div><h1>Лунный календарь</h1><p>Фаза, знак и совет на каждый день. Нажмите на любую дату.</p></div></header>
 <div class="band"><div class="cal"><div><div class="mh"><button id="prev" aria-label="Предыдущий месяц">‹</button><h2 id="mname"></h2><button id="next" aria-label="Следующий месяц">›</button></div><div id="grid"></div><button id="tod" style="margin-top:14px">Вернуться к сегодня</button></div><div id="day" aria-live="polite"></div></div>
 <p class="small" style="margin-top:24px">Фазы и знаки рассчитаны астрономически по времени вашего устройства. Советы опираются на традицию и нужны для размышления.</p></div>
 <div class="band deep"><h2>Колесо года</h2><p class="soft gap">Ближайшие восемь праздников по точному положению Солнца. Промежуточные праздники часто отмечают на несколько дней раньше.</p><ul class="dates" id="wheel"></ul></div>
 </section>
 
 <section data-p="card" hidden>
-<header class="realm" data-art="card"><div><h1>Шатёр карт</h1><p>Одна карта на день из собственной колоды Папороти: 24 образа леса.</p></div></header>
+<header class="realm" data-art="card"><div><h1>Карта дня</h1><p>Одна карта на день из собственной колоды Папороти: 24 образа леса.</p></div></header>
 <div class="band"><div id="fanbox" style="text-align:center"><h2>Задайте вопрос про себя и выберите карту</h2><div id="fan"></div><p class="small" style="margin:30px auto 0">Карта останется с вами до полуночи.</p></div>
 <div class="draw" id="drawn" hidden><div class="face" id="face"></div><div><div id="mean"></div><label style="margin-top:20px">Заметка в дневник<textarea id="note" maxlength="1000" placeholder="Что карта значит для меня сегодня"></textarea></label><div class="row" style="margin-top:12px;align-items:center"><button class="main" id="nsave">Записать</button><span class="small" id="nmsg" role="status"></span></div></div></div></div>
 <div class="band deep" id="pastbox" hidden><h2 style="margin-bottom:18px">Ваш дневник карт</h2><div class="past" id="past"></div></div>
@@ -44,24 +44,24 @@
 </section>
 
 <section data-p="meditation" hidden>
-<header class="realm" data-art="meditation"><div><h1>Озеро тишины</h1><p>Восемь медитаций с подсказками, дыханием и звуками леса.</p></div></header>
+<header class="realm" data-art="meditation"><div><h1>Медитации</h1><p>Восемь медитаций с подсказками, дыханием и звуками леса.</p></div></header>
 <div class="band"><div id="player"><div class="orb" id="orb"></div><div><h2 id="mname2"></h2><p id="mtext" aria-live="polite"></p><div id="bar"><i></i></div><div class="row" style="align-items:center"><button class="main" id="mgo">Начать</button><button id="mstop">Сначала</button><b id="left"></b></div><p class="small" style="margin:18px 0 8px">Длительность</p><div class="row" id="mmin"></div><p class="small" style="margin:14px 0 8px">Звук</p><div class="row" id="msnd"></div></div></div>
 <div class="cards" id="meds"></div><p class="small" style="margin-top:22px">Не медитируйте за рулём. Если стало тревожно, откройте глаза, осмотритесь и остановитесь.</p></div>
 </section>
 
 <section data-p="rituals" hidden>
-<header class="realm" data-art="rituals"><div><h1>Костёр</h1><p>Двенадцать обрядов для дома: что взять, что делать, при какой луне.</p></div></header>
+<header class="realm" data-art="rituals"><div><h1>Ритуалы</h1><p>Двенадцать обрядов для дома: что взять, что делать, при какой луне.</p></div></header>
 <div class="band"><div class="row" id="goals" style="margin-bottom:20px"></div><div class="stackd" id="rites"></div></div>
 <div class="band deep"><div class="two"><h2>Правила у огня</h2><ul style="margin:0"><li>Свеча стоит на негорючей подставке, далеко от штор и волос.</li><li>Не оставляйте огонь без присмотра и не засыпайте рядом.</li><li>Окуривайте с открытым окном, без птиц, кошек и малышей в комнате.</li><li>Не делайте обрядов над человеком без его согласия.</li><li>Ритуал поддерживает, но не заменяет врача, психолога и юриста.</li></ul></div></div>
 </section>
 
 <section data-p="herbs" hidden>
-<header class="realm" data-art="herbs"><div><h1>Хижина травницы</h1><p>Язык трав, свечей и камней: что означают и как их используют в практике.</p></div></header>
+<header class="realm" data-art="herbs"><div><h1>Травы, свечи, камни</h1><p>Язык трав, свечей и камней: что означают и как их используют в практике.</p></div></header>
 <div class="band"><p class="warn">Здесь символика, а не лечение. Не принимайте травы внутрь по этим описаниям и не собирайте то, в чём не уверены.</p><div class="two" style="margin-bottom:20px;align-items:center"><div class="row" id="kinds"></div><input id="hq" type="search" placeholder="Например, защита или сны" aria-label="Поиск в травнике"></div><div class="cards" id="herbs"></div><p style="margin-top:26px"><a class="btn main" href="#market">Искать на ярмарке</a></p></div>
 </section>
 
 <section data-p="library" hidden>
-<header class="realm" data-art="library"><div><h1>Дерево историй</h1><p>Что прочесть, посмотреть и чем вдохновиться. Сохраняйте своё на личную полку.</p></div></header>
+<header class="realm" data-art="library"><div><h1>Книги и фильмы</h1><p>Что прочесть, посмотреть и чем вдохновиться. Сохраняйте своё на личную полку.</p></div></header>
 <div class="band"><div class="row" id="libs" style="margin-bottom:20px"></div><div class="lib" id="lib"></div></div>
 </section>
 
@@ -73,13 +73,13 @@
 </section>
 
 <section data-p="masters" hidden>
-<header class="realm" data-art="masters"><div><h1>Дома мастеров</h1><p>Проводники, тарологи, травницы, рунологи. Каждая анкета проходит проверку владельцем.</p></div></header>
+<header class="realm" data-art="masters"><div><h1>Мастера</h1><p>Проводники, тарологи, травницы, рунологи. Каждая анкета проходит проверку владельцем.</p></div></header>
 <div class="band"><p class="soft" id="mnote" style="margin-bottom:16px">Это примеры анкет. Они исчезнут, когда появится первая настоящая.</p><div class="two" style="margin-bottom:12px;gap:10px"><select id="fmt" aria-label="Формат"><option value="">Любой формат</option><option>Онлайн</option><option>Лично</option></select><input id="q" type="search" placeholder="Имя, город или запрос" aria-label="Поиск мастера"></div><div class="row" id="crafts" style="margin-bottom:20px"></div><div class="cards" id="list"></div><p style="margin-top:26px"><a class="btn main" href="#join">Стать мастером</a></p></div>
 <div class="band deep" id="mod" hidden><h2>Анкеты на проверку</h2><p class="soft gap">Этот раздел видят только владелец и редакторы.</p><div class="cards" id="apps"></div></div>
 </section>
 
 <section data-p="circle" hidden>
-<header class="realm" data-art="circle"><div><h1>Каменный круг</h1><p>Общая лента: спросить, поделиться практикой, позвать на встречу.</p></div></header>
+<header class="realm" data-art="circle"><div><h1>Общение</h1><p>Общая лента: спросить, поделиться практикой, позвать на встречу.</p></div></header>
 <div class="band"><div class="two"><form id="pf"><label>Имя в круге<input id="pname" maxlength="40" required></label><label>Тема<select id="ptopic"><option>Вопрос</option><option>Практика</option><option>Травы</option><option>Луна</option><option>Встреча</option></select></label><label><span id="plabel">Сообщение</span><textarea id="ptext" maxlength="1500" required></textarea></label><div class="row"><button class="main" id="psend">Отправить</button><button type="button" id="pcancel" hidden>Отменить ответ</button></div><p class="small" id="pmsg" role="status"></p></form><div><div class="row" id="topics" style="margin-bottom:18px"></div><div id="feed"></div></div></div></div>
 </section>
 
@@ -90,6 +90,6 @@
 </section>
 </main>
 <footer class="band deep"><h2>Папороть</h2><p class="soft gap">Пространство традиций, символов и общения. Практики здесь не гарантируют результат.</p><div class="row" id="bot"></div><p><a href="#home">Вернуться к озеру</a></p></footer>
-<script src="data.js"></script><script src="moon.js"></script><script src="magic.js"></script><script src="live.js"></script><script src="app.js"></script>
+<script src="data.js?v=3"></script><script src="moon.js?v=3"></script><script src="magic.js?v=3"></script><script src="live.js?v=3"></script><script src="app.js?v=3"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>

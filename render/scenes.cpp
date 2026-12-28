@@ -192,7 +192,7 @@ int main(int c,char**v){int sc=atoi(v[1]),W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4
  if(sc==11){for(int i=0;i<11;i++){float a=i*.5712f+.2f;V o={sinf(a)*6.6f,0,10+cosf(a)*6.2f};if(o.z<6&&fabsf(o.x)<3)continue;o.y=gy(o.x,o.z);float h=r.r(1.5,2.5);blob(P,o+V(0,h*.82f,0),V(r.r(.5,.8),h,r.r(.32,.5)),i+3,.16f,ROCK,90,60,.55f);}V o={2.4f,gy(2.4f,9),9};blob(P,o+V(0,.25f,0),V(1.5f,.42f,.7f),21,.14f,ROCK,80,40,.6f);}
  if(sc<2){float x=sc?.55f:3.2f,z=15;mage(P,V(x,gy(x,z),z),.15f,sc?1.05f:1.05f,3.2f);}
  if(sc==11){mage(P,V(-1.0f,gy(-1.f,4.6f),4.6f),.25f,1,2.4f);LT.push_back({V(.5f,2.1f,10),V(.30f,.75f,1.f)*46,.45f});}
- if(sc==7){mage(P,V(-1.75f,gy(-1.75f,9),9),2.75f,1.02f,1.1f);mage(P,V(1.9f,gy(1.9f,8.6f),8.6f),3.75f,.98f,1.1f);}
+ if(sc==7){mage(P,V(-1.0f,gy(-1.f,9),9),2.75f,1.02f,1.1f);mage(P,V(1.2f,gy(1.2f,9),9),3.4f,.98f,1.1f);}
  /* земля */
  {Mesh g;const int N=760;const float RR=sc==2||sc==4||sc==5||sc==7||sc==8||sc==9||sc==11?1500:3600;vector<V>q((N+1)*(N+1));auto w=[&](int i){float u=2.f*i/N-1;return copysignf(powf(fabsf(u),2.6f)*RR,u);};
  #pragma omp parallel for
