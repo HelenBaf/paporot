@@ -2,7 +2,7 @@
 
 Мир для ведьм, магов, проводников и новичков: сайт и Telegram-бот.
 
-- `docs/`: сайт, его показывает GitHub Pages: https://helenbaf.github.io/paporot/ Тексты лежат в `data.js`, живые кадры в `live.js`, магические эффекты в `magic.js`, картинки в `img/`.
+- `docs/`: сайт, его показывает GitHub Pages: https://helenbaf.github.io/paporot/ Тексты лежат в `data-uk.js` (украинский, основной) и `data.js` (русский), подписи интерфейса в `i18n.js`, живые кадры в `live.js`, магические эффекты в `magic.js`, картинки в `img/`.
 - `bot/`: Telegram-бот на Python. Запуск описан в `bot/README.md`.
 - `render/`: программа, которая рисует 3D-сцены для сайта.
 
